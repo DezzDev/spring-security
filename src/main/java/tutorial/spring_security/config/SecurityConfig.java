@@ -29,26 +29,39 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
 
-  @Bean
-  public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
-    
+//  @Bean
+//  public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+//
+//		// Configuramos nuestro filtro
+//		return httpSecurity
+//			.csrf(csrf -> csrf.disable())
+//			.httpBasic(Customizer.withDefaults())
+//			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+//			.authorizeHttpRequests(http -> {
+//				// Primero configuramos endpoints públicos
+//				http.requestMatchers(HttpMethod.GET, "/auth/hello").permitAll();
+//
+//				// Luego configuramos endpoints privados
+//				http.requestMatchers(HttpMethod.GET, "/auth/hello-secured").hasAuthority("CREATE");
+//
+//				// Finalmente Configuramos todos los otros endpoints NO ESPECIFICADOS
+//				http.anyRequest().denyAll();
+//			})
+//			.build();
+//  }
+
+	@Bean
+	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+
 		// Configuramos nuestro filtro
+		// en este caso configuramos el acceso a las rutas mediante anotaciones
+		// en el controller, gracias a que tenemos la anotación EnabledMethodSecurity
 		return httpSecurity
-			.csrf(csrf -> csrf.disable())
-			.httpBasic(Customizer.withDefaults())
-			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-			.authorizeHttpRequests(http -> {
-				// Primero configuramos endpoints públicos
-				http.requestMatchers(HttpMethod.GET, "/auth/hello").permitAll();
-				
-				// Luego configuramos endpoints privados
-				http.requestMatchers(HttpMethod.GET, "/auth/hello-secured").hasAuthority("CREATE");
-				
-				// Finalmente Configuramos todos los otros endpoints NO ESPECIFICADOS
-				http.anyRequest().denyAll();
-			})
-			.build();
-  }
+						.csrf(csrf -> csrf.disable())
+						.httpBasic(Customizer.withDefaults())
+						.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+						.build();
+	}
 
 
 
