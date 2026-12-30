@@ -1,10 +1,7 @@
 package tutorial.spring_security.persistence.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -30,4 +27,9 @@ public class RoleEntity {
   // declaramos el nombre de la tabla de asociación y los campos que tendra
   @JoinTable(name = "role_permission", joinColumns = @JoinColumn(name="role_id"), inverseJoinColumns = @JoinColumn(name= "permission_id"))
   private Set<PermissionEntity> permissionList = new HashSet<>();
+
+  public RoleEntity(RoleEnum roleEnum, Set<PermissionEntity> permissionList) {
+    this.roleEnum = roleEnum;
+    this.permissionList = permissionList;
+  }
 }

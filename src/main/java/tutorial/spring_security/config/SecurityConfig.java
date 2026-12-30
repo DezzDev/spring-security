@@ -28,7 +28,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableMethodSecurity 
 public class SecurityConfig {
 
-
+// configuramos el acceso a las rutas en el securityFilterChain
 //  @Bean
 //  public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
 //
@@ -50,12 +50,12 @@ public class SecurityConfig {
 //			.build();
 //  }
 
+	// en este caso configuramos el acceso a las rutas mediante anotaciones
+	// en el controller, gracias a que tenemos la anotación EnabledMethodSecurity
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
 
 		// Configuramos nuestro filtro
-		// en este caso configuramos el acceso a las rutas mediante anotaciones
-		// en el controller, gracias a que tenemos la anotación EnabledMethodSecurity
 		return httpSecurity
 						.csrf(csrf -> csrf.disable())
 						.httpBasic(Customizer.withDefaults())
@@ -84,25 +84,27 @@ public class SecurityConfig {
 		return NoOpPasswordEncoder.getInstance();
 	}
 
-	@Bean 
-	public UserDetailsService userDetailsService(){
-		// Spring Security valida los usuarios a traves de UserDetails, cada usuario
-		// que traería de la base de datos debe implementar esta interfaz. En este caso, se utiliza un usuario en memoria para fines de demostración.
-		List<UserDetails> userDetailsList = new ArrayList<>();
-		userDetailsList.add(User.withUsername("daniel")
-				.password("123456")
-				.roles("ADMIN")
-				.authorities("READ", "CREATE") // permisos que se le asignan al usuario
-				.build());
+	// Creamos los usuarios en memoria
+//	@Bean
+//	public UserDetailsService userDetailsService(){
+//		// Spring Security valida los usuarios a traves de UserDetails, cada usuario
+//		// que traería de la base de datos debe implementar esta interfaz. En este caso, se utiliza un usuario en memoria para fines de demostración.
+//		List<UserDetails> userDetailsList = new ArrayList<>();
+//		userDetailsList.add(User.withUsername("daniel")
+//				.password("123456")
+//				.roles("ADMIN")
+//				.authorities("READ", "CREATE") // permisos que se le asignan al usuario
+//				.build());
+//
+//		userDetailsList.add(User.withUsername("juan")
+//				.password("123456")
+//				.roles("USER")
+//				.authorities("READ") // permisos que se le asignan al usuario
+//				.build());
+//
+//		return new InMemoryUserDetailsManager(userDetailsList);
+//	}
 
-		userDetailsList.add(User.withUsername("juan")
-				.password("123456")
-				.roles("USER")
-				.authorities("READ") // permisos que se le asignan al usuario
-				.build());
-
-		return new InMemoryUserDetailsManager(userDetailsList);
-	}
 
 
  
